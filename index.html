@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Keshav Photo Arts</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+background:#0a0a0a;
+color:white;
+font-family:'Inter';
+overflow-x:hidden;
+}
+
+/* CURSOR */
+.cursor{
+position:fixed;
+width:300px;
+height:300px;
+background:radial-gradient(circle, rgba(0,255,200,0.15), transparent 60%);
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:0;
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.intro-text{
+font-size:60px;
+font-family:'Playfair Display';
+opacity:0;
+animation:intro 2s forwards;
+}
+
+@keyframes intro{
+to{opacity:1;}
+}
+
+/* NAV */
+.nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:url('https://images.unsplash.com/photo-1519741497674-611481863552') center/cover;
+}
+
+.hero h1{
+font-size:70px;
+font-family:'Playfair Display';
+}
+
+/* APPLE SCROLL */
+.apple-section{
+height:200vh;
+}
+
+.apple-sticky{
+position:sticky;
+top:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.apple-img{
+position:absolute;
+width:60%;
+transition:0.3s;
+border-radius:20px;
+}
+
+.apple-text{
+position:absolute;
+text-align:center;
+opacity:0;
+transform:translateY(50px);
+transition:0.5s;
+}
+
+/* SECTION */
+section{
+padding:120px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+/* SERVICES */
+.service{
+padding:25px;
+border:1px solid rgba(255,255,255,0.1);
+margin:10px 0;
+transition:0.3s;
+}
+
+.service:hover{
+transform:translateY(-8px);
+border-color:#00ffcc;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.img-box{
+aspect-ratio:4/5;
+overflow:hidden;
+cursor:pointer;
+}
+
+.img-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+
+.img-box:hover img{
+transform:scale(1.1);
+}
+
+/* LIGHTBOX */
+#lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.4s;
+z-index:9999;
+}
+
+#lightbox.show{
+opacity:1;
+pointer-events:auto;
+}
+
+#lightbox img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+transform:scale(0.8);
+transition:0.4s;
+}
+
+#lightbox.show img{
+transform:scale(1);
+}
+
+#closeBtn{
+position:absolute;
+top:30px;
+right:40px;
+font-size:40px;
+cursor:pointer;
+}
+
+/* CONTACT */
+.contact-wrapper{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.contact-glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:30px;
+}
+
+.contact-item{
+margin:15px 0;
+}
+
+.contact-item a{
+color:#00ffcc;
+text-decoration:none;
+}
+
+.contact-item a:hover{
+color:#ff2a6d;
+letter-spacing:1px;
+transition:0.3s;
+}
+
+/* MAP */
+.map-box iframe{
+width:100%;
+height:100%;
+border-radius:20px;
+}
+
+/* FADE */
+.fade{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+.contact-wrapper{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- INTRO -->
+<div id="intro">
+<div class="intro-text">Keshav Photo Arts</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+<div>Keshav</div>
+<div>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<h1>Keshav Photo Arts</h1>
+</div>
+
+<!-- APPLE SCROLL -->
+<section class="apple-section">
+<div class="apple-sticky">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" class="apple-img">
+<div class="apple-text">
+<h1>Capture Moments</h1>
+<p>Every frame tells a story.</p>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="fade">
+<h2>Services</h2>
+<div class="service">Wedding Photography</div>
+<div class="service">Event Coverage</div>
+<div class="service">Portrait Shoot</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="fade">
+<h2>Gallery</h2>
+<div class="gallery" id="galleryData"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+<h2>Contact</h2>
+
+<div class="contact-wrapper">
+
+<div class="contact-glass">
+
+<div class="contact-item">
+📞 <a href="tel:+919499743883">+91 9499743838</a>
+</div>
+
+<div class="contact-item">
+📧 <a href="mailto:keshav.photo.arts@gmail.com">
+keshav.photo.arts@gmail.com
+</a>
+</div>
+
+<div class="contact-item">
+📍 Keshav Photo Arts, MG Road, Porbandar
+</div>
+
+<div class="contact-item">
+📸 <a href="https://instagram.com/keshav_photo_arts" target="_blank">
+@keshav_photo_arts
+</a>
+</div>
+
+</div>
+
+<div class="map-box">
+<iframe src="https://maps.google.com/maps?q=Keshav%20Photo%20Arts%20MG%20Road%20Porbandar&z=15&output=embed"></iframe>
+</div>
+
+</div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+<span id="closeBtn">&times;</span>
+<img id="lightboxImg">
+</div>
+
+<script>
+
+// cursor
+document.addEventListener("mousemove",(e)=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+// intro
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+},2500);
+
+// fade
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+faders.forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-100){
+el.classList.add('show');
+}
+});
+});
+
+// apple scroll
+window.addEventListener("scroll", ()=>{
+const section = document.querySelector(".apple-section");
+const img = document.querySelector(".apple-img");
+const text = document.querySelector(".apple-text");
+
+const rect = section.getBoundingClientRect();
+const progress = 1 - (rect.bottom / window.innerHeight);
+
+if(progress>0 && progress<1){
+img.style.transform = `scale(${1 + progress*0.5})`;
+text.style.opacity = progress*2;
+text.style.transform = `translateY(${50 - progress*50}px)`;
+}
+});
+
+// supabase
+const supabaseClient = window.supabase.createClient(
+"https://vbryxpaklzuxqeiuuokh.supabase.co",
+"sb_publishable_32gLortxnvC13bLD-BJBCw_SFV-HyYr"
+);
+
+async function loadGallery(){
+const { data } = await supabaseClient.from("gallery").select("*");
+
+let html="";
+
+if(data){
+data.forEach(img=>{
+html += `<div class="img-box"><img src="${img.image_url}" onclick="openImg(this.src)"></div>`;
+});
+}
+
+html += `<div class="img-box"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf" onclick="openImg(this.src)"></div>`;
+
+document.getElementById("galleryData").innerHTML=html;
+}
+loadGallery();
+
+// lightbox
+function openImg(src){
+lightbox.classList.add("show");
+lightboxImg.src=src;
+}
+
+closeBtn.onclick=()=>lightbox.classList.remove("show");
+lightbox.onclick=(e)=>{if(e.target.id==="lightbox") lightbox.classList.remove("show");};
+
+</script>
+
+</body>
+</html>
